@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Expense & Budget Visualizer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <div>
+            <h1>Expense Dashboard</h1>
+            <p>Track your spending smarter</p>
+        </div>
+
+        <button id="themeToggle" class="theme-btn">
+            🌙
+        </button>
+    </header>
+
+    <section class="budget-section">
+        <div class="budget-card glass">
+            <h3>Total Expense</h3>
+            <h2 id="totalExpense">Rp 0</h2>
+        </div>
+
+        <div class="budget-card glass">
+            <h3>Budget Limit</h3>
+            <input
+                type="number"
+                id="budgetInput"
+                placeholder="Set Budget"
+            >
+        </div>
+    </section>
+
+    <section class="progress-section glass">
+        <div class="progress-header">
+            <span>Budget Usage</span>
+            <span id="budgetPercent">0%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div id="progressFill"></div>
+        </div>
+
+        <small id="budgetStatus"></small>
+    </section>
+
+    <section class="stats-grid">
+
+        <div class="stat-card glass">
+            <h4>Food</h4>
+            <p id="foodTotal">Rp 0</p>
+        </div>
+
+        <div class="stat-card glass">
+            <h4>Transport</h4>
+            <p id="transportTotal">Rp 0</p>
+        </div>
+
+        <div class="stat-card glass">
+            <h4>Fun</h4>
+            <p id="funTotal">Rp 0</p>
+        </div>
+
+        <div class="stat-card glass">
+            <h4>Transactions</h4>
+            <p id="transactionCount">0</p>
+        </div>
+
+    </section>
+
+    <section class="form-section glass">
+
+        <h2>Add Transaction</h2>
+
+        <form id="expenseForm">
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Transaction Name"
+                required
+            >
+
+            <input
+                type="number"
+                id="amount"
+                placeholder="Amount"
+                required
+            >
+
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Fun">Fun</option>
+            </select>
+
+            <textarea
+                id="note"
+                placeholder="Optional note"
+            ></textarea>
+
+            <button type="submit">
+                Save Transaction
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="tools glass">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search transaction..."
+        >
+
+        <select id="filterCategory">
+            <option value="All">All Categories</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+        </select>
+
+        <select id="sortSelect">
+            <option value="latest">Latest</option>
+            <option value="amountHigh">Highest Amount</option>
+            <option value="amountLow">Lowest Amount</option>
+            <option value="category">Category</option>
+        </select>
+
+        <button id="exportBtn">
+            Export CSV
+        </button>
+
+    </section>
+
+    <section class="charts">
+
+        <div class="glass chart-card">
+            <h3>Category Distribution</h3>
+            <canvas id="pieChart"></canvas>
+        </div>
+
+        <div class="glass chart-card">
+            <h3>Expense Analytics</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+
+    </section>
+
+    <section class="transaction-section glass">
+
+        <div class="section-header">
+            <h2>Transaction History</h2>
+            <span id="historyCount">0 Items</span>
+        </div>
+
+        <div class="transaction-list" id="transactionList">
+        </div>
+
+    </section>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
